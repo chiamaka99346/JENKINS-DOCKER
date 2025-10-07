@@ -40,7 +40,7 @@ resource "aws_security_group" "jenkins_sg" {
 resource "aws_instance" "jenkins_server" {
   ami           = "ami-0360c520857e3138f"  # Latest Ubuntu 22.04 LTS AMI
   instance_type = "t3.micro"
-  key_name      = "Datadog-kp"  # Using existing AWS Key Pair
+  key_name      = "jenkins-key-pair"  # Using existing AWS Key Pair
   vpc_security_group_ids = [aws_security_group.jenkins_sg.id]
 
   user_data = <<-EOF
@@ -66,7 +66,7 @@ resource "aws_instance" "jenkins_server" {
 
     # Clone your GitHub repository containing Jenkinsfile and Dockerfile
     cd /var/lib/jenkins
-    git clone https://github.com/Mary-Annorans/RELENTLESS-DOCKER.git project
+    git clone https://github.com/chiamaka99346/JENKINS-DOCKER.git
 
     # Change ownership to Jenkins
     sudo chown -R jenkins:jenkins /var/lib/jenkins/project

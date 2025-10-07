@@ -2,12 +2,12 @@ pipeline {
     agent any
     
     environment {
-        DOCKER_IMAGE = 'mary-ann-portfolio'
+        DOCKER_IMAGE = 'edukate-app'
         DOCKER_TAG = "${BUILD_NUMBER}"
-        DOCKER_REGISTRY = 'maryann123456789'
-        CONTAINER_NAME = 'portfolio-website'
+        DOCKER_REGISTRY = 'digibosstech'
+        CONTAINER_NAME = 'learning-hub'
         EC2_HOST = '13.217.229.171' // Replace with your EC2 public IP
-        SSH_KEY = credentials('Datadog-kp')
+        SSH_KEY = credentials('jenkins-key-pair')
     }
     
     stages {
